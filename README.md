@@ -4,6 +4,8 @@
 
 玩家按自己的喜好种甘蓝、花椰菜或土豆。即使季末利润接近，他们在想买背包的那几天，手里的钱也可能差很多。我用两档背包作为成长节点，把“选什么都能顺利发育”拆成两个检验：购买日期能否对齐，购包期间每天可用的资金能否保持接近。
 
+**第一次接手项目？** 从[作物经济实验操作手册](HANDOVER.md)开始。按手册复现一次购包结果、尝试一次参数变更，再恢复原版。
+
 [8 种作物的实验口径](experiments/backpack-curves/%E5%8D%95%E4%BD%9C%E7%89%A9%E8%B4%AD%E5%8C%85%E6%9B%B2%E7%BA%BF.md) · [调价前后结果表](experiments/backpack-curves/%E8%B4%AD%E5%8C%85%E6%9B%B2%E7%BA%BF_%E4%BD%9C%E7%89%A9%E5%AF%B9%E7%85%A7.csv) · [逐日现金数据](experiments/backpack-curves/%E8%B4%AD%E5%8C%85%E6%9B%B2%E7%BA%BF_%E9%80%90%E6%97%A5.csv) · [复现代码](experiments/backpack-curves/backpack_curves.py) · [下载完整离线包](https://github.com/Skrikkk/stardew-crop-economy/releases/tag/v1.1.0)
 
 ## 主实验：让玩家自己选择主作物
@@ -103,4 +105,4 @@ python short_cycle_plot.py
 
 基础八作物实验可单独在 [spring_model.m](experiments/spring/spring_model.m) 所在目录运行 `r = spring_model(5000)`。这两个 MATLAB 入口均不需要联网获取数据。
 
-版本 261210 AMD#2
+版本 261210 AMD#3
