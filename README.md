@@ -1,12 +1,10 @@
 # 《星露谷物语》作物选择与背包解锁节奏
 
-**个人数值策划作品集 · Python / MATLAB / Excel VBA**
+**实验工具 · Python / MATLAB / Excel VBA**
 
-玩家按自己的喜好种甘蓝、花椰菜或土豆。即使季末利润接近，他们在想买背包的那几天，手里的钱也可能差很多。我用两档背包作为成长节点，把“选什么都能顺利发育”拆成两个检验：购买日期能否对齐，购包期间每天可用的资金能否保持接近。
+玩家按自己的喜好种甘蓝、花椰菜或土豆。即使季末利润接近，他们在想买背包的那几天，手里的钱也可能差很多。实验以两档背包作为成长节点，把“选什么都能顺利发育”拆成两个检验：购买日期能否对齐，购包期间每天可用的资金能否保持接近。
 
-**第一次接手项目？** 从[作物经济实验操作手册](HANDOVER.md)开始。按手册复现一次购包结果、尝试一次参数变更，再恢复原版。
-
-[8 种作物的实验口径](experiments/backpack-curves/%E5%8D%95%E4%BD%9C%E7%89%A9%E8%B4%AD%E5%8C%85%E6%9B%B2%E7%BA%BF.md) · [调价前后结果表](experiments/backpack-curves/%E8%B4%AD%E5%8C%85%E6%9B%B2%E7%BA%BF_%E4%BD%9C%E7%89%A9%E5%AF%B9%E7%85%A7.csv) · [逐日现金数据](experiments/backpack-curves/%E8%B4%AD%E5%8C%85%E6%9B%B2%E7%BA%BF_%E9%80%90%E6%97%A5.csv) · [复现代码](experiments/backpack-curves/backpack_curves.py) · [下载完整离线包](https://github.com/Skrikkk/stardew-crop-economy/releases/tag/v1.1.0)
+[参数与运行说明](作物经济实验.md) · [8 种作物的实验口径](experiments/backpack-curves/%E5%8D%95%E4%BD%9C%E7%89%A9%E8%B4%AD%E5%8C%85%E6%9B%B2%E7%BA%BF.md) · [调价前后结果表](experiments/backpack-curves/%E8%B4%AD%E5%8C%85%E6%9B%B2%E7%BA%BF_%E4%BD%9C%E7%89%A9%E5%AF%B9%E7%85%A7.csv) · [逐日现金数据](experiments/backpack-curves/%E8%B4%AD%E5%8C%85%E6%9B%B2%E7%BA%BF_%E9%80%90%E6%97%A5.csv) · [复现代码](experiments/backpack-curves/backpack_curves.py) · [v1.1.0 实验快照](https://github.com/Skrikkk/stardew-crop-economy/releases/tag/v1.1.0)
 
 ## 主实验：让玩家自己选择主作物
 
@@ -34,7 +32,7 @@ python backpack_curves.py
 
 ## 补充实验：分离回款周期与季末利润
 
-为了单独检验长作物推迟回款的影响，我另做了 14 格主力田加 1 格任务田的受控实验。下文的春 5 / 15 基准和混种达标率都属于该实验。[完整设计](experiments/short-cycle/%E7%9F%AD%E5%91%A8%E6%9C%9F%E4%BC%98%E5%8A%BF%E6%A3%80%E9%AA%8C.md) · [配对模拟结果](experiments/short-cycle/short_cycle_boundary.csv)
+为了单独检验长作物推迟回款的影响，补充实验采用了 14 格主力田加 1 格任务田的受控实验。下文的春 5 / 15 基准和混种达标率都属于该实验。[完整设计](experiments/short-cycle/%E7%9F%AD%E5%91%A8%E6%9C%9F%E4%BC%98%E5%8A%BF%E6%A3%80%E9%AA%8C.md) · [配对模拟结果](experiments/short-cycle/short_cycle_boundary.csv)
 
 第一年春季共 28 天。春 1 用赠种种满 15 格。春 5 起拿 14 格做实验，另留 1 格完成同一项花椰菜任务。在相同的 12 天里比较三轮防风草、两轮土豆和一轮花椰菜。三条路线都在春 17 释放土地，后续排程相同，避免把“谁多占了几天地”误算成价格效果。
 
@@ -63,7 +61,7 @@ python backpack_curves.py
 
 ![两格花椰菜的配对购包达标率与区间](experiments/short-cycle/%E7%9F%AD%E5%91%A8%E6%9C%9F%E4%BC%98%E5%8A%BF%E6%A3%80%E9%AA%8C.png)
 
-**我的决策：在已测方案中选 72g，支持 14 格中换种 2 格。** 76g 刚好补足农业利润，但其购包达标率区间跨过 95%。72g 给了早期现金更大余量。扩大到 3 格，同一价格下达标率降到 92.104%。73–75g 尚未逐价验证，72g 是实测候选之一。这里的“达标”衡量模拟路线的经济可行性；玩家会不会因此改变选择，仍需行为数据。
+**调价结论：在已测方案中选 72g，支持 14 格中换种 2 格。** 76g 刚好补足农业利润，但其购包达标率区间跨过 95%。72g 给了早期现金更大余量。扩大到 3 格，同一价格下达标率降到 92.104%。73–75g 尚未逐价验证，72g 是实测候选之一。这里的“达标”衡量模拟路线的经济可行性；玩家会不会因此改变选择，仍需行为数据。
 
 ## 哪些数据是观察值，哪些是模型假设
 
@@ -76,13 +74,13 @@ python backpack_curves.py
 
 当鱼量增加到日均 25 条时，原价全土豆与全花椰菜按均值账本都在春 4 / 11 买包。外部收入能够覆盖门槛时，回款周期对购包的影响随之减弱。本项目尚无同路线 28 天实玩账本，未估计玩家工时分配或实际选择率。图中的置信区间仅反映固定模型下的抽样误差。
 
-## 面试时可以演示什么
+## 模型与调参工具
 
-| 想了解的问题 | 打开哪个文件 | 可以现场检查什么 |
+| 模块 | 文件 | 输入与输出 |
 |---|---|---|
-| 选定一条成长路线后，能否守住背包窗口？ | [春季作物调参.xlsm](demos/%E6%98%A5%E5%AD%A3%E4%BD%9C%E7%89%A9%E8%B0%83%E5%8F%82.xlsm) · [VBA 源码](demos/SpringLab.bas) | 调整甘蓝种价、售价或替换格数，查看既定路线的钱包和背包日期。 |
-| 如何让另一位策划直接调参？ | [跨季作物与市场调价.xlsm](demos/%E8%B7%A8%E5%AD%A3%E4%BD%9C%E7%89%A9%E4%B8%8E%E5%B8%82%E5%9C%BA%E8%B0%83%E4%BB%B7.xlsm) · [VBA 源码](demos/MarketLab.bas) | 桌面 Excel 启用宏后，在「作物配置」调整春季土豆额外收获率 20% → 25%，对照快照看收益变化；每种作物独立占 50 格。 |
-| 能否解释算法与适用范围？ | [春季基础模型](experiments/spring/spring_model.m) · [技术说明](experiments/spring/%E7%AE%80%E5%8E%86%E4%B8%8E%E9%9D%A2%E8%AF%95%E8%AF%B4%E6%98%8E.md) | 对比动态规划、次日到账、配对模拟与多样性指标；基础模型包含 8 种春季作物。 |
+| 春季购包测算 | [春季作物调参.xlsm](demos/%E6%98%A5%E5%AD%A3%E4%BD%9C%E7%89%A9%E8%B0%83%E5%8F%82.xlsm) · [VBA 源码](demos/SpringLab.bas) | 调整甘蓝种价、售价或替换格数，查看既定路线的钱包和背包日期。 |
+| 跨季市场调价 | [跨季作物与市场调价.xlsm](demos/%E8%B7%A8%E5%AD%A3%E4%BD%9C%E7%89%A9%E4%B8%8E%E5%B8%82%E5%9C%BA%E8%B0%83%E4%BB%B7.xlsm) · [VBA 源码](demos/MarketLab.bas) | 桌面 Excel 启用宏后，在「作物配置」调整春季土豆额外收获率 20% → 25%，对照快照看收益变化；每种作物独立占 50 格。 |
+| 春季基础模型 | [春季基础模型](experiments/spring/spring_model.m) · [技术说明](experiments/spring/%E6%98%A5%E5%AD%A3%E7%BB%8F%E6%B5%8E%E6%A8%A1%E5%9E%8B.md) | 对比动态规划、次日到账、配对模拟与多样性指标；基础模型包含 8 种春季作物。 |
 
 **两个实验口径。** 上面的 72g 结论来自 15 格、有现金约束的春季实验；50 格工具采用独立等面积和动态报价，用于展示调价和收益曲线。两者的净收益与背包日期不可直接互换。GitHub 页面上的图表和 CSV 可直接阅读，无需启用宏。
 
@@ -105,4 +103,4 @@ python short_cycle_plot.py
 
 基础八作物实验可单独在 [spring_model.m](experiments/spring/spring_model.m) 所在目录运行 `r = spring_model(5000)`。这两个 MATLAB 入口均不需要联网获取数据。
 
-版本 261210 AMD#3
+版本 261211 AMD#4
